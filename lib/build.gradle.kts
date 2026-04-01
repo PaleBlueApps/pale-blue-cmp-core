@@ -11,17 +11,29 @@ kotlin {
         minSdk = 24
     }
 
+    jvm()
+
+    js(IR) {
+        nodejs()
+        browser()
+        binaries.executable()
+    }
+
+    wasmJs {
+        nodejs()
+        binaries.executable()
+    }
+
     iosX64()
     iosArm64()
     iosSimulatorArm64()
-    jvm()
-    wasmJs()
 
     sourceSets {
         commonMain {
             dependencies {
                 implementation(libs.kotlin.stdlib)
-                implementation(libs.androidx.viewmodel)
+                implementation(libs.androidx.navigation)
+                implementation(libs.kotlinx.serialization.json)
             }
         }
     }
