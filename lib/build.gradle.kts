@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.paleblueapps.androidext"
+        namespace = "com.paleblueapps.cmpcore"
         compileSdk = 36
         minSdk = 24
     }
@@ -43,17 +43,17 @@ kotlin {
 
 mavenPublishing {
     publishToMavenCentral()
-    signAllPublications()
+//    signAllPublications()
     coordinates(
         groupId = "com.paleblueapps",
-        artifactId = "androidext",
+        artifactId = "cmpcore",
         version = "1.0.0"
     )
 
     pom {
-        name = "PaleBlueAndroidExt"
-        description = "A Kotlin Multiplatform (KMP) library for common androidx extensions"
-        url = "https://github.com/paleblueapps/pale-blue-android-ext"
+        name = "PaleBlueCmpCore"
+        description = "A Compose Multiplatform (KMP) library for common utilities and extensions across platforms"
+        url = "https://github.com/paleblueapps/pale-blue-cmp-core"
 
         licenses {
             license {
@@ -69,7 +69,7 @@ mavenPublishing {
             }
         }
         scm {
-            url = "https://github.com/paleblueapps/pale-blue-android-ext"
+            url = "https://github.com/paleblueapps/pale-blue-cmp-core"
         }
     }
 }

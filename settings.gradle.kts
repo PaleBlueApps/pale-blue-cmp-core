@@ -22,6 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AndroidExt"
-include(":app")
+rootProject.name = "CmpCore"
 include(":lib")

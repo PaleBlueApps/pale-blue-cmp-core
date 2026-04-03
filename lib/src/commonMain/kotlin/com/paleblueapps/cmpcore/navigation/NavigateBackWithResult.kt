@@ -1,4 +1,4 @@
-package com.paleblueapps.androidext.navigation
+package com.paleblueapps.cmpcore.navigation
 
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
