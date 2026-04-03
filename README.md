@@ -14,7 +14,7 @@ A Kotlin Multiplatform (KMP) library for common androidx extensions, including N
 Add the library dependency to your `build.gradle.kts` file.
 ```kotlin
 dependencies {
-    implementation("com.paleblueapps:cmpcore:1.0.0")
+    implementation("com.paleblueapps:cmpcore:[latest-version]")
 }
 ```
 
