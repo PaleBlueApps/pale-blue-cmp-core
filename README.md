@@ -7,7 +7,7 @@ A Kotlin Multiplatform (KMP) library for common androidx extensions, including N
 ## Features
 
 -   **Navigation Extensions:** Type-safe and suspendable navigation with results for `NavController`. Supports primitives and serializable objects.
--   **MVI:** A lightweight `MviViewHolder` interface to standardize state management in Compose Multiplatform or Android apps.
+-   **MVI:** A lightweight `MviViewModel` interface to standardize state management in Compose Multiplatform or Android apps.
 
 ## Getting Started
 
@@ -43,15 +43,15 @@ navController.navigateBackWithSerializableResult(User("1", "John Doe"))
 ```
 
 ### MVI (Model-View-Intent)
-Standardize your ViewModels or ViewHolders using the `MviViewHolder` interface.
+Standardize your ViewModels using the `MviViewModel` interface.
 
 ```kotlin
 data class MyState(val isLoading: Boolean = false)
 sealed class MyAction { object Refresh : MyAction() }
 
-class MyViewModel : ViewModel(), MviViewHolder<MyState, MyAction> {
-    private val _model = MutableStateFlow(MyState())
-    override val model: StateFlow<MyState> = _model.asStateFlow()
+class MyViewModel : ViewModel(), MviViewModel<MyState, MyAction> {
+    private val _state = MutableStateFlow(MyState())
+    override val state: StateFlow<MyState> = _state.asStateFlow()
 
     override fun onAction(action: MyAction) {
         when (action) {
