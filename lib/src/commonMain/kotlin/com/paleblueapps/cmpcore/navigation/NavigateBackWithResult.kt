@@ -76,7 +76,7 @@ suspend fun <T> NavController.navigateForResult(route: Any): T? =
 
         val lifecycleObserver = object : LifecycleEventObserver {
             override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
-                if (event == Lifecycle.Event.ON_START) {
+                if (event == Lifecycle.Event.ON_RESUME) {
                     continuation.resume(value = currentNavEntry.savedStateHandle[RESULT_KEY])
                     currentNavEntry.savedStateHandle.remove<T>(RESULT_KEY)
                     currentNavEntry.lifecycle.removeObserver(this)
