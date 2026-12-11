@@ -72,7 +72,9 @@ suspend fun <T> NavController.navigateForResult(route: Any): T? =
         val currentNavEntry = currentBackStackEntry
             ?: throw IllegalStateException("No current back stack entry found")
 
-        navigate(route)
+        // navigate(Any) is the type-safe overload: for a String it looks for a destination
+        // named "kotlin.String".
+        if (route is String) navigate(route) else navigate(route)
 
         val lifecycleObserver = object : LifecycleEventObserver {
             override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
