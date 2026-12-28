@@ -51,7 +51,7 @@ mavenPublishing {
     coordinates(
         groupId = "com.paleblueapps",
         artifactId = "cmpcore",
-        version = "1.0.0"
+        version = "1.0.1"
     )
 
     pom {
