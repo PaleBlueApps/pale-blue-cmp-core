@@ -78,7 +78,11 @@ suspend fun <T> NavController.navigateForResult(route: Any): T? =
 
         val lifecycleObserver = object : LifecycleEventObserver {
             override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
-                if (event == Lifecycle.Event.ON_START) {
+                // A new observer is replayed ON_START while a dialog is open above the caller,
+                // so also check that the caller is back on top.
+                if ((event == Lifecycle.Event.ON_START || event == Lifecycle.Event.ON_RESUME) &&
+                    currentBackStackEntry == currentNavEntry
+                ) {
                     continuation.resume(value = currentNavEntry.savedStateHandle[RESULT_KEY])
                     currentNavEntry.savedStateHandle.remove<T>(RESULT_KEY)
                     currentNavEntry.lifecycle.removeObserver(this)
