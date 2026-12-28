@@ -7,6 +7,10 @@ plugins {
 }
 
 kotlin {
+    // Published bytecode must stay at the Java level Android consumers compile with;
+    // without this it follows the build JDK (21) and consumers on 17 cannot inline.
+    jvmToolchain(17)
+
     android {
         namespace = "com.paleblueapps.cmpcore"
         compileSdk = 36
