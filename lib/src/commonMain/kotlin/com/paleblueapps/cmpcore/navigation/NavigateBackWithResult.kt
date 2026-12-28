@@ -72,6 +72,10 @@ suspend fun <T> NavController.navigateForResult(route: Any): T? =
         val currentNavEntry = currentBackStackEntry
             ?: throw IllegalStateException("No current back stack entry found")
 
+        // Drop any result left over from an earlier navigation, so it is not
+        // handed back as this navigation's result.
+        currentNavEntry.savedStateHandle.remove<T>(RESULT_KEY)
+
         // navigate(Any) is the type-safe overload: for a String it looks for a destination
         // named "kotlin.String".
         if (route is String) navigate(route) else navigate(route)
