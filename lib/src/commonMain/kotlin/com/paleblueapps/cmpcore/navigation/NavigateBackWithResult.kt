@@ -3,8 +3,10 @@ package com.paleblueapps.cmpcore.navigation
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.coroutineScope
 import androidx.navigation.NavController
 import kotlin.coroutines.resume
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.json.Json
 
@@ -87,15 +89,23 @@ suspend fun <T> NavController.navigateForResult(route: Any): T? =
                 if ((event == Lifecycle.Event.ON_START || event == Lifecycle.Event.ON_RESUME) &&
                     currentBackStackEntry == currentNavEntry
                 ) {
+                    continuation.resume(value = currentNavEntry.savedStateHandle[RESULT_KEY])
+                    currentNavEntry.savedStateHandle.remove<T>(RESULT_KEY)
                     currentNavEntry.lifecycle.removeObserver(this)
-                    // Cancelled while waiting: the result may belong to a newer call.
-                    if (!continuation.isActive) return
-                    continuation.resume(currentNavEntry.savedStateHandle.remove<T>(RESULT_KEY))
                 }
             }
         }
 
         currentNavEntry.lifecycle.addObserver(lifecycleObserver)
+
+        continuation.invokeOnCancellation {
+            // Runs on whichever thread cancelled us (e.g. the withTimeout timer thread), but
+            // removeObserver must be called on the main thread.
+            currentNavEntry.lifecycle.coroutineScope.launch {
+                runCatching { currentNavEntry.savedStateHandle.remove<T>(RESULT_KEY) }
+                currentNavEntry.lifecycle.removeObserver(lifecycleObserver)
+            }
+        }
     }
 
 /**
